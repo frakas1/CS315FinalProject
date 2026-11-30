@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 15px/1.5 system-ui, sans-serif;
+    color: #1f2328;
+    background: #f6f7f9;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1.25rem;
+    background: #0b3d6b;
+    color: #fff;
+}
+
+header .who {
+    margin-left: auto;
+    opacity: .9;
+}
+
+header button {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #ffffff80;
+}
+
+main {
+    max-width: 820px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #d8dde3;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.narrow {
+    max-width: 380px;
+    margin: 3rem auto;
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.05rem;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: .75rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #b8c0c8;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button {
+    padding: .45rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #0b3d6b;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+form.inline {
+    display: inline;
+}
+
+.error {
+    color: #a40e26;
+}
+
+.muted {
+    color: #5c6670;
+    font-size: .9em;
+}
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.msg {
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #d8dde3;
+}
+
+.msg.user {
+    background: #e8f0f8;
+}
+
+.msg .from {
+    font-size: .8em;
+    color: #5c6670;
+    margin-bottom: .25rem;
+}
+
+.text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.ask {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-end;
+}
+
+.pending {
+    border-color: #e0b100;
+    background: #fffbea;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: .5rem 1rem;
+}
+
+dt {
+    font-weight: 600;
+}
+
+dd {
+    margin: 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #d8dde3;
+    padding: .35rem .5rem;
+    text-align: left;
+}

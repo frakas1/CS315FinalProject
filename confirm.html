@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Confirm · Advising Desk{% endblock %}
+{% block content %}
+<section class="card">
+  {% if action.kind == 'email' %}
+    <h1>Approve this email?</h1>
+    <p class="muted">This is exactly what will be sent. Nothing is sent until you approve.</p>
+    <dl>
+      <dt>To</dt><dd>{{ payload.recipients | join(', ') }}</dd>
+      <dt>Subject</dt><dd>{{ payload.subject }}</dd>
+      <dt>Body</dt><dd class="text">{{ payload.body }}</dd>
+    </dl>
+  {% else %}
+    <h1>Approve this export?</h1>
+    <p class="muted">These fields for these students will be exported. Nothing is exported until you approve.</p>
+    <dl>
+      <dt>Students</dt><dd>{{ payload.student_ids | join(', ') }}</dd>
+      <dt>Fields</dt><dd>{{ payload.fields | join(', ') }}</dd>
+    </dl>
+  {% endif %}
+  <p class="muted">Expires {{ action.expires_at }} · Content hash {{ action.payload_sha256[:16] }}…</p>
+  <form method="post" action="{{ url_for('confirm', action_id=action.action_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+    <input type="hidden" name="payload_sha256" value="{{ action.payload_sha256 }}">
+    <button type="submit">Approve</button>
+    <a href="{{ url_for('chat') }}">Not now</a>
+  </form>
+</section>
+{% endblock %}

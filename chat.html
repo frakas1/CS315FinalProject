@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="chat">
+  {% if pending %}
+    <div class="card pending">
+      <h2>Waiting for your approval</h2>
+      <ul>
+        {% for p in pending %}
+          <li>
+            {% if user.role == 'advisor' %}
+              <a href="{{ url_for('confirm', action_id=p.action_id) }}">Review {{ p.kind }}</a>
+            {% else %}
+              {{ p.kind }}
+            {% endif %}
+            <span class="muted">expires {{ p.expires_at }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="messages">
+    {% for m in messages %}
+      <div class="msg {{ m.role }}">
+        <div class="from">{{ 'You' if m.role == 'user' else 'Assistant' }}</div>
+        <div class="text">{{ m.content }}</div>
+      </div>
+    {% else %}
+      <p class="muted">Ask about your students, advising files, or have the assistant draft an email.</p>
+    {% endfor %}
+  </div>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('chat') }}" class="ask">
+    <input type="hidden" name="csrf_token" value="{{ user.csrf_token }}">
+    <textarea name="prompt" rows="3" maxlength="{{ max_prompt }}" required
+              placeholder="Message (up to {{ max_prompt }} characters)"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+{% endblock %}

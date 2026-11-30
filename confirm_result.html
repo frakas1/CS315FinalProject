@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Result · Advising Desk{% endblock %}
+{% block content %}
+<section class="card">
+  {% if status == 200 and info.kind == 'email' %}
+    <h1>Email approved</h1>
+    <p>The email was placed in the outbox (sandboxed; nothing leaves this computer).</p>
+  {% elif status == 200 %}
+    <h1>Export approved</h1>
+    {% if info.rows %}
+      <table>
+        <thead>
+          <tr>
+            {% for col in info.rows[0].keys() %}
+              <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in info.rows %}
+            <tr>
+              {% for value in row.values() %}
+                <td>{{ value }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% else %}
+    <h1>Not approved</h1>
+    <p class="error">{{ info.error }}</p>
+  {% endif %}
+  <p><a href="{{ url_for('chat') }}">Back to chat</a></p>
+</section>
+{% endblock %}

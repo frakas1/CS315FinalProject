@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Error · Advising Desk{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ message }}</h1>
+  <p class="muted">Error {{ code }} · Reference {{ ref }}</p>
+  <p>
+    {% if code == 401 %}
+      <a href="{{ url_for('login') }}">Log in</a>
+    {% else %}
+      <a href="{{ url_for('chat') }}">Back to chat</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}
