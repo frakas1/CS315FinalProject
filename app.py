@@ -14,7 +14,7 @@ import click
 from dotenv import load_dotenv
 from flask import Flask, abort, g, make_response, redirect, render_template, request, url_for
 from werkzeug.exceptions import HTTPException
-from werkzeug.serving import make_server
+from werkzeug.serving import WSGIRequestHandler, make_server
 
 load_dotenv()
 
@@ -444,7 +444,8 @@ def render_login(error=None, status=200):
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    if request.method == "GET":
+    # HEAD is answered like GET (Flask adds HEAD to GET routes).
+    if request.method in ("GET", "HEAD"):
         return render_login()
 
     cookie_token = request.cookies.get(LOGIN_CSRF_COOKIE, "")
@@ -758,6 +759,14 @@ def verify_audit_command():
         sys.exit(1)
 
 
+class NoServerHeaderHandler(WSGIRequestHandler):
+    # SR-16: do not tell clients the Werkzeug and Python versions.
+    def send_header(self, keyword, value):
+        if keyword.lower() == "server":
+            return
+        super().send_header(keyword, value)
+
+
 def _redirect_app(https_host, https_port):
     # SR-26: the HTTP port only redirects to HTTPS.
     def redirect_to_https(environ, start_response):
@@ -793,13 +802,15 @@ def main():
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(cert, key)
 
-    redirect_server = make_server(host, http_port, _redirect_app(public_host, https_port))
+    redirect_server = make_server(host, http_port, _redirect_app(public_host, https_port),
+                                  request_handler=NoServerHeaderHandler)
     redirect_thread = threading.Thread(target=redirect_server.serve_forever, daemon=True)
     redirect_thread.start()
 
     print("HTTP  http://" + public_host + ":" + str(http_port) + " redirects to HTTPS")
     print("HTTPS https://" + public_host + ":" + str(https_port))
-    app.run(host=host, port=https_port, ssl_context=context, debug=False, threaded=True)
+    app.run(host=host, port=https_port, ssl_context=context, debug=False, threaded=True,
+            request_handler=NoServerHeaderHandler)
 
 
 if __name__ == "__main__":
