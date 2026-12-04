@@ -1,0 +1,11 @@
+Commit: dcbf02d
+Mac IP: 192.168.1.5
+ollama    46279 baileydesmond    4u  IPv4 0x9e9db3e2c4fbad1d      0t0  TCP 127.0.0.1:11434 (LISTEN)
+Python    46517 baileydesmond    3u  IPv4 0x980949779fa53c5d      0t0  TCP 127.0.0.1:8080 (LISTEN)
+Python    46517 baileydesmond    4u  IPv4 0x55cbecc06c1d72c7      0t0  TCP 127.0.0.1:8443 (LISTEN)
+
+From phone on same Wi-Fi (mobile data off):
+9999  (control, bound to 0.0.0.0): directory listing loaded
+11434 (Ollama):    could not connect
+8443  (app HTTPS): could not connect
+8080  (app HTTP):  could not connect

@@ -1,0 +1,8 @@
+Commit: 9c1033d
+Copied app.db -> test_results/tamper_copy.db
+Step 1: UPDATE refused by trigger: audit_log is append-only
+Step 2: trigger dropped in the copy and row 3 of 15 edited
+Now run: DATABASE_PATH=test_results/tamper_copy.db python -m flask --app app verify-audit
+Expected: Audit log chain is BROKEN at row 3
+Audit log chain is BROKEN at row 3: that row or the one before it was changed or deleted.
+Audit log chain is intact.
