@@ -1,11 +1,14 @@
 # Security check results
 
-Run on 2026-11-30 19:36 at commit 5aa9f6c, Python 3.15.2.
+Rerun on 2026-12-03 with Python 3.15.2. Each output file starts with the commit it was run at. The application code (`*.py`, `schema.sql`, `requirements.txt`) is the same at every commit from `d99bb2e` to `ed3771c`; those commits only added result files and the helper scripts in `manual_checks/`.
 
-| Check                                                             | Result                                   | Full output                    |
-| ----------------------------------------------------------------- | ---------------------------------------- | ------------------------------ |
-| Unit and integration tests (SR-01–08, 11, 12, 14, 16, 19, 24, 25) | Passed: 211 tests                        | [pytest.txt](pytest.txt)       |
-| Dependency scan (SR-23)                                           | Passed: no known vulnerabilities         | [pip-audit.txt](pip-audit.txt) |
-| Semgrep SQL and secrets scan (SR-15, SR-22)                       | Passed: 0 findings (187 rules, 28 files) | [semgrep.txt](semgrep.txt)     |
-| Audit log tamper check (SR-19)                                    | Not run yet                              |                                |
-| Log search (SR-20)                                                | Not run yet                              |                                |
+| Check                                                             | Result                                                                                  | Commit    | Full output                                                                                                                                     |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit and integration tests (SR-01–08, 11, 12, 14, 16, 19, 24, 25) | Passed: 223 tests                                                                       | `a6fadd2` | [pytest_retest.txt](pytest_retest.txt)                                                                                                          |
+| Dependency scan (SR-23)                                           | Passed: no known vulnerabilities                                                        | `4bf1e8e` | [pip-audit.txt](pip-audit.txt)                                                                                                                  |
+| Semgrep SQL and secrets scan (SR-15, SR-22)                       | Passed: 0 findings (187 rules, 35 files)                                                | `4bf1e8e` | [semgrep.txt](semgrep.txt)                                                                                                                      |
+| Audit log tamper check (SR-19)                                    | Passed: edit refused by trigger; edited copy reported BROKEN at row 3; live log intact  | `9c1033d` | [tamper_test.txt](tamper_test.txt)                                                                                                              |
+| LLM and app not reachable from another device, TC-40 (SR-26)      | Passed: 11434, 8443, 8080 refused from a phone on the same Wi-Fi; port 9999 control loaded | `dcbf02d` | [tc40_remote_access.txt](tc40_remote_access.txt), [9999](tc40_9999.png), [11434](tc40_11434.jpeg), [8443](tc40_8443.png), [8080](tc40_8080.png) |
+| Log search, TC-34 (SR-20)                                         | Not run: needs a full chat session, and Ollama does not run on the test machine          |           |                                                                                                                                                 |
+
+The first run, on 2026-11-30 at commit `5aa9f6c` (211 tests), is kept in [pytest.txt](pytest.txt).
